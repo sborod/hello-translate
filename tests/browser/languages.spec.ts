@@ -78,3 +78,11 @@ test('switching to explicit-source model does not silently choose a language', a
   await expect(page.getByLabel('Target language')).toHaveValue('ru');
   await expect(translate).toBeEnabled();
 });
+
+test('GitHub link opens the public source repository', async ({ page }) => {
+  const link = page.getByRole('link', { name: 'GitHub', exact: true });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://github.com/sborod/hello-translate');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+});
